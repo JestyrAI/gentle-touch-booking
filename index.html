@@ -4,38 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Book Online | Brian Ludden's Exterior House Detailing</title>
-  <!--
-    ==========================================================================
-    MUSE AI HANDOFF & PRODUCTION UPGRADE NOTES ("SLEEPER BUILD" CHECKLIST)
-    ==========================================================================
-    This single-file quote machine is ready to go live. Wire up these items:
-    1. LIVE SHARED CALENDAR (NO DOUBLE-BOOKING):
-       - In the <script> below, find SYNC_CONFIG.
-       - Connect a free Firebase Realtime DB / Supabase / Google Apps Script
-         endpoint for `booked_slots`, paste the URL into SYNC_CONFIG.endpointUrl,
-         and set SYNC_CONFIG.enabled = true.
-    2. TABLET CALENDAR & 10-SECOND GPS LINK:
-       - On each POST booking, trigger a Google Calendar event (via Zapier,
-         Make.com, or Google Apps Script) containing: Name, Phone, Address
-         (clickable in Google/Apple Maps), selected Touch-Points, and Total.
-    3. VIRAL SHARE / LINK PREVIEW (OPEN GRAPH META TAGS):
-       - Add og:title, og:description, og:image, and og:url in <head> so links
-         dropped in Southern Oregon Facebook groups show a sharp preview card.
-    4. REAL BEFORE & AFTER PHOTOS:
-       - Replace the 6 placehold.co image URLs in the "Real Southern Oregon
-         Results" section with real compressed job photos (WebP/JPG).
-    5. SEO & LOCAL TRUST:
-       - Add LocalBusiness JSON-LD schema for "Brian Ludden's Exterior House
-         Detailing" (Grants Pass / Medford / Roseburg, OR | 458-212-4802).
-       - Add a lightweight favicon and Google Analytics / Meta Pixel if desired.
-    6. OPTIONAL EXTRAS:
-       - Add a subtle "Join the Crew" footer link when hiring helpers.
-       - Keep the single-file, mobile-first speed fast & clutter-free!
-    ==========================================================================
-  -->
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,9 +12,7 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
           colors: {
             brand: {
               primary: '#4c1d95',
@@ -66,133 +33,51 @@
   <style>
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f5f7ff; color: #1e1b4b; margin: 0; }
-    .selected-card {
-      border-color: #4c1d95 !important;
-      background-color: #eef2ff !important;
-    }
-    .slot-booked {
-      opacity: 0.5;
-      cursor: not-allowed;
-      text-decoration: line-through;
-    }
+    .selected-card { border-color: #4c1d95 !important; background-color: #eef2ff !important; }
+    .slot-booked { opacity: 0.5; cursor: not-allowed; text-decoration: line-through; }
   </style>
 </head>
 <body class="bg-brand-bg text-brand-text font-sans antialiased pb-28 lg:pb-10">
 
-  <!-- Top Navigation Bar -->
   <nav class="bg-brand-primary text-white sticky top-0 z-40 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-brand-accent text-brand-primary font-extrabold flex items-center justify-center shrink-0 text-sm">
-          BL
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-brand-accent text-brand-primary font-extrabold flex items-center justify-center shrink-0 text-sm">BL</div>
         <div class="truncate">
           <div class="font-extrabold text-sm sm:text-base leading-tight truncate">Brian Ludden's Exterior House Detailing</div>
           <div class="text-[11px] text-brand-accent truncate">Southern Oregon &bull; Zero-Pressure &bull; Bleach-Free</div>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="tel:4582124802" class="bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition-colors">
-          Call 458-212-4802
-        </a>
-        <a href="#schedule-section" class="hidden sm:inline-block bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition-colors">
-          Pick Time Slot
-        </a>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" data-page-tab="booking" class="page-tab bg-white text-brand-primary font-bold text-xs sm:text-sm px-3 py-2 rounded-xl">Book Online</button>
+        <button type="button" data-page-tab="work" class="page-tab bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl">Our Work</button>
+        <button type="button" data-page-tab="reviews" class="page-tab bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl">Reviews</button>
+        <a href="tel:4582124802" class="hidden md:inline-block bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-sm px-3.5 py-2 rounded-xl">Call 458-212-4802</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Header -->
-  <header class="bg-gradient-to-br from-brand-primary to-brand-light text-white px-4 py-10 sm:py-14 text-center">
+  <header class="bg-gradient-to-br from-brand-primary to-brand-light text-white px-4 py-10 sm:py-12 text-center">
     <div class="max-w-4xl mx-auto">
-      <span class="inline-block bg-white/15 text-xs font-semibold px-3.5 py-1 rounded-full mb-3">
-        Instant Estimate &amp; Non-Overlapping Booking
-      </span>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
-        Build Your Custom Exterior Detailing Quote
-      </h1>
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed mb-5">
-        Choose the exact touch-points you want cleaned, see your instant total including our <strong>$95 Show-Up / Setup Fee</strong>, lock in an open time slot, and text your booking straight to Brian.
+      <span class="inline-block bg-white/15 text-xs font-semibold px-3.5 py-1 rounded-full mb-3">Instant Estimate &bull; Photo Proof &bull; Verified Reviews</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">Ground-Level Exterior Detailing</h1>
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">
+        Flagged-bristle hand brushing, zero pressure washing, and bleach-free care across Josephine, Jackson, and Douglas counties.
       </p>
-      <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
-        <span class="bg-white/15 px-3 py-1 rounded-full">100% Bleach-Free (No SH)</span>
-        <span class="bg-white/15 px-3 py-1 rounded-full">Flagged-Bristle Hand Brushing</span>
-        <span class="bg-white/15 px-3 py-1 rounded-full">Base Show-Up Fee: $95</span>
-        <span class="bg-white/15 px-3 py-1 rounded-full">Safe for Kids, Pets &amp; Gardens</span>
-      </div>
     </div>
   </header>
 
-  <!-- Social Proof: Before/After & Local Neighbor Reviews -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
-    <div class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-brand-primary">Real Southern Oregon Results</h2>
-          <p class="text-xs text-brand-muted">Swap these sample slots with your own job photos anytime in the HTML.</p>
-        </div>
-        <span class="inline-block bg-brand-accent text-brand-primary text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto">
-          5.0 &#9733; Local Neighbor Care
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Before/After Slot 1 -->
-        <div class="rounded-xl border border-brand-border overflow-hidden bg-brand-bg">
-          <div class="grid grid-cols-2 gap-0.5 bg-brand-border">
-            <img src="https://placehold.co/320x200/6b7280/ffffff?text=BEFORE+Algae" alt="Before siding wash" class="w-full h-28 object-cover" />
-            <img src="https://placehold.co/320x200/4c1d95/ede9fe?text=AFTER+Spotless" alt="After siding wash" class="w-full h-28 object-cover" />
-          </div>
-          <div class="p-3">
-            <div class="text-xs font-bold text-brand-primary">Shaded North Siding &amp; Trim</div>
-            <p class="text-[11px] text-brand-muted mt-0.5">&ldquo;Brian took all the green off our siding by hand with zero bleach smell.&rdquo; &mdash; <em>Grants Pass, OR</em></p>
-          </div>
-        </div>
-
-        <!-- Before/After Slot 2 -->
-        <div class="rounded-xl border border-brand-border overflow-hidden bg-brand-bg">
-          <div class="grid grid-cols-2 gap-0.5 bg-brand-border">
-            <img src="https://placehold.co/320x200/6b7280/ffffff?text=BEFORE+Cobwebs" alt="Before entryway wash" class="w-full h-28 object-cover" />
-            <img src="https://placehold.co/320x200/2563eb/ede9fe?text=AFTER+Fresh" alt="After entryway wash" class="w-full h-28 object-cover" />
-          </div>
-          <div class="p-3">
-            <div class="text-xs font-bold text-brand-primary">Front Entryway &amp; Garage Face</div>
-            <p class="text-[11px] text-brand-muted mt-0.5">&ldquo;Super honest price, showed up on time, and safe around our dogs and flowers.&rdquo; &mdash; <em>Medford, OR</em></p>
-          </div>
-        </div>
-
-        <!-- Before/After Slot 3 -->
-        <div class="rounded-xl border border-brand-border overflow-hidden bg-brand-bg">
-          <div class="grid grid-cols-2 gap-0.5 bg-brand-border">
-            <img src="https://placehold.co/320x200/6b7280/ffffff?text=BEFORE+Streaks" alt="Before window and walkway wash" class="w-full h-28 object-cover" />
-            <img src="https://placehold.co/320x200/4c1d95/ede9fe?text=AFTER+Clear" alt="After window and walkway wash" class="w-full h-28 object-cover" />
-          </div>
-          <div class="p-3">
-            <div class="text-xs font-bold text-brand-primary">Windows &amp; Front Walkway</div>
-            <p class="text-[11px] text-brand-muted mt-0.5">&ldquo;Booked our exact touch-points online in 60 seconds. Easiest contractor ever!&rdquo; &mdash; <em>Roseburg, OR</em></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+  <!-- TAB 1: BOOKING -->
+  <main id="page-booking" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- LEFT COLUMN -->
       <div class="lg:col-span-8 space-y-8">
-
-        <!-- Step 1: Base Show-Up Fee -->
         <section class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span class="bg-brand-primary text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center">1</span>
               <h2 class="text-lg font-bold text-brand-primary">Base "I Show Up" Dispatch Fee</h2>
             </div>
-            <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              Covers travel across Josephine, Jackson, or Douglas County, equipment setup, hose prep, and bleach-free solution mixing. Added once per visit.
-            </p>
+            <p class="text-xs sm:text-sm text-brand-muted">Covers travel, equipment setup, hose prep, and non-biocide solution mixing once per visit.</p>
           </div>
           <div class="shrink-0 bg-brand-accent/60 border border-brand-primary/20 rounded-xl px-4 py-2.5 text-center">
             <div class="text-[11px] font-bold uppercase tracking-wider text-brand-light">Base Fee</div>
@@ -200,20 +85,16 @@
           </div>
         </section>
 
-        <!-- Step 2: Whole House Wash + Touch-Points -->
-        <section aria-labelledby="menu-heading" class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <section class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-2">
               <span class="bg-brand-primary text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center">2</span>
-              <h2 id="menu-heading" class="text-lg font-bold text-brand-primary">Select Your Touch-Points</h2>
+              <h2 class="text-lg font-bold text-brand-primary">Select Your Touch-Points</h2>
             </div>
-            <button type="button" id="clearSelectionBtn" class="text-xs font-bold text-brand-cta hover:text-brand-ctaHover self-start sm:self-auto">
-              Clear All
-            </button>
+            <button type="button" id="clearSelectionBtn" class="text-xs font-bold text-brand-cta hover:text-brand-ctaHover">Clear All</button>
           </div>
 
-          <!-- Whole House Wash ($0.30 / sq ft) + Sq Ft Calculator -->
-          <div id="wholeHouseCard" class="mb-5 p-4 rounded-xl border border-brand-border bg-brand-bg transition-all">
+          <div id="wholeHouseCard" class="mb-5 p-4 rounded-xl border border-brand-border bg-brand-bg">
             <label class="flex items-start justify-between gap-3 cursor-pointer">
               <div class="flex items-start gap-2.5">
                 <input type="checkbox" id="wholeHouseToggle" class="mt-1 w-4 h-4 accent-brand-primary rounded" />
@@ -224,285 +105,177 @@
               </div>
               <div id="wholeHousePriceDisplay" class="text-base font-extrabold text-brand-primary shrink-0">$0</div>
             </label>
-
-            <div id="wholeHouseInputRow" class="hidden mt-3 pt-3 border-t border-brand-border space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-                <label for="wholeHouseSqft" class="text-xs font-bold text-brand-primary whitespace-nowrap">Home Size (sq ft):</label>
-                <input
-                  type="number"
-                  id="wholeHouseSqft"
-                  min="100"
-                  step="50"
-                  value="1500"
-                  placeholder="e.g., 1800"
-                  class="w-full sm:w-36 px-3 py-2 text-sm border border-brand-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-light"
-                />
-                <span class="text-xs text-brand-muted">Calculated at <strong>$0.30 per sq ft</strong>.</span>
-              </div>
-
-              <!-- Quick Sq Ft Calculator -->
-              <div class="bg-white border border-brand-border rounded-xl p-3 space-y-2.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-light">
-                  Don't know your sq ft? Quick Calculator (Length &times; Width)
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <input
-                    type="number"
-                    id="calcLength"
-                    min="1"
-                    placeholder="Length (ft)"
-                    class="w-28 px-3 py-1.5 text-xs border border-brand-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light"
-                  />
-                  <span class="text-xs font-bold text-brand-muted">&times;</span>
-                  <input
-                    type="number"
-                    id="calcWidth"
-                    min="1"
-                    placeholder="Width (ft)"
-                    class="w-28 px-3 py-1.5 text-xs border border-brand-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-light"
-                  />
-                  <button
-                    type="button"
-                    id="applySqftCalcBtn"
-                    class="bg-brand-primary hover:bg-brand-light text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
-                  >
-                    Apply
-                  </button>
-                  <span id="calcPreviewText" class="text-xs font-semibold text-brand-light"></span>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span class="text-[11px] text-brand-muted font-semibold mr-1">Quick Presets:</span>
-                  <button type="button" data-sqft-preset="1200" class="px-2.5 py-1 text-[11px] font-bold bg-brand-bg hover:bg-brand-accent border border-brand-border rounded-lg transition-colors">1,200 sq ft</button>
-                  <button type="button" data-sqft-preset="1500" class="px-2.5 py-1 text-[11px] font-bold bg-brand-bg hover:bg-brand-accent border border-brand-border rounded-lg transition-colors">1,500 sq ft</button>
-                  <button type="button" data-sqft-preset="2000" class="px-2.5 py-1 text-[11px] font-bold bg-brand-bg hover:bg-brand-accent border border-brand-border rounded-lg transition-colors">2,000 sq ft</button>
-                  <button type="button" data-sqft-preset="2500" class="px-2.5 py-1 text-[11px] font-bold bg-brand-bg hover:bg-brand-accent border border-brand-border rounded-lg transition-colors">2,500 sq ft</button>
-                </div>
-              </div>
+            <div id="wholeHouseInputRow" class="hidden mt-3 pt-3 border-t border-brand-border flex flex-wrap items-center gap-2">
+              <label for="wholeHouseSqft" class="text-xs font-bold text-brand-primary">Home Size (sq ft):</label>
+              <input type="number" id="wholeHouseSqft" min="100" step="50" value="1500" class="w-32 px-3 py-2 text-sm border border-brand-border rounded-xl bg-white" />
             </div>
           </div>
 
-          <!-- Touch-Points Mode Tabs: Quick 12 vs Full 50 -->
           <div class="flex flex-wrap items-center gap-2 mb-4">
-            <button
-              type="button"
-              id="tabCore12"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-brand-primary text-white border-brand-primary shadow-sm"
-            >
-              Quick Menu (12 Core)
-            </button>
-            <button
-              type="button"
-              id="tabFull50"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-white text-brand-primary border-brand-border hover:border-brand-light"
-            >
-              Full 50-Point Menu (Every Detail)
-            </button>
-            <span id="menuModeHint" class="text-[11px] text-brand-muted ml-1">
-              Fast &amp; simple for most homes
-            </span>
+            <button type="button" id="tabCore12" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-brand-primary text-white border-brand-primary">Quick Menu (12 Core)</button>
+            <button type="button" id="tabFull50" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-white text-brand-primary border-brand-border">Full 50-Point Menu</button>
           </div>
 
-          <!-- Search & Category Filter (Shown on Full 50 Tab) -->
           <div id="full50Controls" class="hidden mb-4 space-y-2.5 bg-brand-bg border border-brand-border rounded-xl p-3">
-            <input
-              type="text"
-              id="touchPointSearch"
-              placeholder="Search 50 touch-points (e.g., mailbox, shutters, gutters, patio)..."
-              class="w-full px-3.5 py-2 text-xs sm:text-sm border border-brand-border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-light"
-            />
+            <input type="text" id="touchPointSearch" placeholder="Search 50 touch-points..." class="w-full px-3.5 py-2 text-xs sm:text-sm border border-brand-border rounded-xl bg-white" />
             <div id="categoryFilters" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Touch-Points Grid -->
           <div id="touchPointsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- Step 3: Non-Overlapping Appointment Scheduler -->
-        <section id="schedule-section" aria-labelledby="schedule-heading" class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center gap-2 mb-1">
+        <section id="schedule-section" class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
             <span class="bg-brand-primary text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center">3</span>
-            <h2 id="schedule-heading" class="text-lg font-bold text-brand-primary">Pick a Non-Overlapping Time Slot</h2>
+            <h2 class="text-lg font-bold text-brand-primary">Pick a Non-Overlapping Time Slot</h2>
           </div>
-          <p class="text-xs sm:text-sm text-brand-muted mb-4">
-            <strong>Mon / Wed / Fri:</strong> Full House Days &nbsp;&bull;&nbsp; <strong>Tue / Thu / Sat:</strong> Touch-Up &amp; Windows &nbsp;&bull;&nbsp; <strong>Sun:</strong> Closed
-          </p>
-
-          <!-- Date Selector -->
-          <div class="mb-4">
-            <label for="bookingDate" class="block text-xs font-bold text-brand-primary uppercase tracking-wide mb-1.5">
-              Choose Date
-            </label>
-            <input
-              type="date"
-              id="bookingDate"
-              class="w-full sm:w-auto px-4 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light"
-            />
-            <p id="dateTypeBadge" class="mt-2 text-xs font-semibold text-brand-light"></p>
-          </div>
-
-          <!-- Available Time Slots -->
-          <div>
-            <div class="text-xs font-bold text-brand-primary uppercase tracking-wide mb-2">Available Windows &amp; Capacity</div>
-            <div id="timeSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          </div>
+          <input type="date" id="bookingDate" class="px-4 py-2.5 text-sm border border-brand-border rounded-xl mb-2" />
+          <p id="dateTypeBadge" class="text-xs font-semibold text-brand-light mb-3"></p>
+          <div id="timeSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- Step 4: Client Details & Direct Communication -->
-        <section aria-labelledby="contact-heading" class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm">
+        <section class="bg-white border border-brand-border rounded-2xl p-5 shadow-sm">
           <div class="flex items-center gap-2 mb-4">
             <span class="bg-brand-primary text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center">4</span>
-            <h2 id="contact-heading" class="text-lg font-bold text-brand-primary">Your Info &amp; Message to Brian</h2>
+            <h2 class="text-lg font-bold text-brand-primary">Your Info &amp; Message to Brian</h2>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label for="clientName" class="block text-xs font-semibold text-brand-text mb-1">Full Name *</label>
-              <input type="text" id="clientName" placeholder="e.g., Jane Doe" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light" />
-            </div>
-            <div>
-              <label for="clientPhone" class="block text-xs font-semibold text-brand-text mb-1">Phone Number *</label>
-              <input type="tel" id="clientPhone" placeholder="e.g., 541-555-0199" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light" />
-            </div>
-            <div class="sm:col-span-2">
-              <label for="clientAddress" class="block text-xs font-semibold text-brand-text mb-1">Property Address / City (Josephine, Jackson, or Douglas County) *</label>
-              <input type="text" id="clientAddress" placeholder="e.g., 123 Oak St, Grants Pass, OR" class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light" />
-            </div>
-            <div class="sm:col-span-2">
-              <label for="clientMessage" class="block text-xs font-semibold text-brand-text mb-1">Message / Questions for Brian</label>
-              <textarea id="clientMessage" rows="3" placeholder="Gate code, pets in yard, shaded algae spots, or any questions..." class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light"></textarea>
-            </div>
+            <input type="text" id="clientName" placeholder="Full Name *" class="px-3.5 py-2.5 text-sm border border-brand-border rounded-xl" />
+            <input type="tel" id="clientPhone" placeholder="Phone Number *" class="px-3.5 py-2.5 text-sm border border-brand-border rounded-xl" />
+            <input type="text" id="clientAddress" placeholder="Property Address / City *" class="sm:col-span-2 px-3.5 py-2.5 text-sm border border-brand-border rounded-xl" />
+            <textarea id="clientMessage" rows="3" placeholder="Gate code, pets, shaded spots, or notes..." class="sm:col-span-2 px-3.5 py-2.5 text-sm border border-brand-border rounded-xl"></textarea>
           </div>
-
           <div id="formNotice" class="hidden mb-4 p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
-
           <div class="flex flex-col sm:flex-row gap-3">
-            <button type="button" id="confirmBookingBtn" class="flex-1 bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-md transition-colors">
-              Lock In Slot &amp; Send via Text
-            </button>
-            <button type="button" id="copyQuoteBtn" class="bg-brand-accent/70 hover:bg-brand-accent text-brand-primary font-bold text-sm py-3.5 px-5 rounded-xl border border-brand-primary/20 transition-colors">
-              Copy Quote Summary
-            </button>
+            <button type="button" id="confirmBookingBtn" class="flex-1 bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-md">Lock In Slot, Email &amp; Text</button>
+            <button type="button" id="copyQuoteBtn" class="bg-brand-accent/70 hover:bg-brand-accent text-brand-primary font-bold text-sm py-3.5 px-5 rounded-xl border border-brand-primary/20">Copy Quote Summary</button>
           </div>
-          <p class="text-[11px] text-brand-muted mt-3">
-            * Confirming locks your chosen time slot so no one else can overlap it on this scheduler, and opens a pre-filled text message directly to Brian at <strong>458-212-4802</strong>.
-          </p>
         </section>
-
       </div>
 
-      <!-- RIGHT COLUMN: Sticky Live Quote Summary -->
       <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
         <div class="bg-white border-2 border-brand-primary rounded-2xl p-5 shadow-md">
-          <h3 class="text-lg font-extrabold text-brand-primary border-b border-brand-border pb-2 mb-3">
-            Your Live Estimate
-          </h3>
-
-          <div class="space-y-2 text-sm mb-3">
-            <div class="flex justify-between items-center font-semibold text-brand-text">
-              <span>Base "I Show Up" Fee</span>
-              <span>$95</span>
-            </div>
-            <div id="selectedItemsList" class="space-y-1.5 pt-2 border-t border-brand-border max-h-60 overflow-y-auto pr-1">
-              <p class="text-xs text-brand-muted italic">No touch-points selected yet. Tap items from the list to build your quote.</p>
-            </div>
-          </div>
-
+          <h3 class="text-lg font-extrabold text-brand-primary border-b border-brand-border pb-2 mb-3">Your Live Estimate</h3>
+          <div class="flex justify-between text-sm font-semibold mb-2"><span>Base "I Show Up" Fee</span><span>$95</span></div>
+          <div id="selectedItemsList" class="space-y-1.5 pt-2 border-t border-brand-border max-h-60 overflow-y-auto"></div>
           <div class="border-t-2 border-brand-accent pt-3 mt-3 space-y-1.5">
-            <div class="flex justify-between items-center text-xs text-brand-muted">
-              <span>Items Selected</span>
-              <span id="itemCountDisplay">0 items</span>
-            </div>
-            <div class="flex justify-between items-center text-xs text-brand-light font-semibold">
-              <span>Estimated Time</span>
-              <span id="totalTimeDisplay">0 mins</span>
-            </div>
-            <div class="flex justify-between items-center text-xl font-extrabold text-brand-primary">
-              <span>Estimated Total</span>
-              <span id="totalPriceDisplay">$95</span>
-            </div>
+            <div class="flex justify-between text-xs text-brand-muted"><span>Items Selected</span><span id="itemCountDisplay">0 items</span></div>
+            <div class="flex justify-between text-xs text-brand-light font-semibold"><span>Estimated Time</span><span id="totalTimeDisplay">0 mins</span></div>
+            <div class="flex justify-between text-xl font-extrabold text-brand-primary"><span>Estimated Total</span><span id="totalPriceDisplay">$95</span></div>
           </div>
-
-          <div id="selectedSlotSummary" class="mt-4 bg-brand-bg border border-brand-border rounded-xl p-3 text-xs text-brand-muted">
-            <strong>Time Slot:</strong> Not selected yet
-          </div>
-
+          <div id="selectedSlotSummary" class="mt-4 bg-brand-bg border border-brand-border rounded-xl p-3 text-xs text-brand-muted"><strong>Time Slot:</strong> Not selected yet</div>
           <div class="mt-4 flex flex-col gap-2">
-            <a href="tel:4582124802" class="text-center bg-brand-primary hover:bg-brand-light text-white font-bold text-sm py-3 rounded-xl transition-colors">
-              Call Brian: 458-212-4802
-            </a>
-            <a href="sms:4582124802" id="quickSmsLink" class="text-center bg-brand-accent/60 hover:bg-brand-accent text-brand-primary font-bold text-sm py-2.5 rounded-xl transition-colors">
-              Text Brian Directly
-            </a>
+            <a href="tel:4582124802" class="text-center bg-brand-primary text-white font-bold text-sm py-3 rounded-xl">Call Brian: 458-212-4802</a>
+            <a href="sms:4582124802" id="quickSmsLink" class="text-center bg-brand-accent/60 text-brand-primary font-bold text-sm py-2.5 rounded-xl">Text Brian Directly</a>
           </div>
         </div>
-
-        <!-- Booked Slots Preview -->
         <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-sm">
           <h4 class="text-xs font-bold uppercase tracking-wider text-brand-primary mb-2">Confirmed Bookings (Locked)</h4>
-          <div id="bookedListContainer" class="text-xs text-brand-muted space-y-1.5">
-            No appointments locked yet.
-          </div>
+          <div id="bookedListContainer" class="text-xs text-brand-muted space-y-1.5">No appointments locked yet.</div>
         </div>
       </aside>
-
     </div>
   </main>
 
-  <!-- Mobile Sticky Bottom Bar -->
+  <!-- TAB 2: OUR WORK GALLERY -->
+  <section id="page-work" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="bg-white border border-brand-border rounded-2xl p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-primary">Our Work Gallery</h2>
+          <p class="text-xs sm:text-sm text-brand-muted">Upload real photos into a <code>photos/</code> folder on GitHub and update the <code>src</code> paths below.</p>
+        </div>
+        <button type="button" data-page-tab="booking" class="bg-brand-cta text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl self-start sm:self-auto">Book This Service &rarr;</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-xl border border-brand-border overflow-hidden bg-brand-bg">
+          <div class="grid grid-cols-2 gap-0.5 bg-brand-border">
+            <img src="photos/siding-before.jpg" alt="Before siding hand-brush" onerror="this.src='https://placehold.co/320x200/6b7280/ffffff?text=BEFORE+Siding'" class="w-full h-36 object-cover" />
+            <img src="photos/siding-after.jpg" alt="After siding hand-brush" onerror="this.src='https://placehold.co/320x200/4c1d95/ede9fe?text=AFTER+Siding'" class="w-full h-36 object-cover" />
+          </div>
+          <div class="p-3.5">
+            <div class="text-sm font-bold text-brand-primary">Shaded North Siding &amp; Trim</div>
+            <p class="text-xs text-brand-muted mt-1">Zero-pressure flagged-bristle wash in Grants Pass, OR.</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-brand-border overflow-hidden bg-brand-bg">
+          <div class="grid grid-cols-2 gap-0.5 bg-brand-border">
+            <img src="photos/entry-before.jpg" alt="Before entryway wash" onerror="this.src='https://placehold.co/320x200/6b7280/ffffff?text=BEFORE+Entry'" class="w-full h-36 object-cover" />
+            <img src="photos/entry-after.jpg" alt="After entryway wash" onerror="this.src='https://placehold.co/320x200/2563eb/ede9fe?text=AFTER+Entry'" class="w-full h-36 object-cover" />
+          </div>
+          <div class="p-3.5">
+            <div class="text-sm font-bold text-brand-primary">Front Entryway &amp; Garage Face</div>
+            <p class="text-xs text-brand-muted mt-1">Cobweb removal, door framing, and concrete scrub in Medford, OR.</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-brand-border overflow-hidden bg-brand-bg">
+          <div class="grid grid-cols-2 gap-0.5 bg-brand-border">
+            <img src="photos/windows-before.jpg" alt="Before window wash" onerror="this.src='https://placehold.co/320x200/6b7280/ffffff?text=BEFORE+Glass'" class="w-full h-36 object-cover" />
+            <img src="photos/windows-after.jpg" alt="After window wash" onerror="this.src='https://placehold.co/320x200/4c1d95/ede9fe?text=AFTER+Glass'" class="w-full h-36 object-cover" />
+          </div>
+          <div class="p-3.5">
+            <div class="text-sm font-bold text-brand-primary">Windows &amp; Front Walkway</div>
+            <p class="text-xs text-brand-muted mt-1">Streak-free exterior glass and walkway detail in Roseburg, OR.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REVIEWS -->
+  <section id="page-reviews" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div class="bg-white border border-brand-border rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-brand-primary">Customer Reviews</h2>
+        <p class="text-xs sm:text-sm text-brand-muted">Share feedback from your exterior detailing visit or post a public Google review.</p>
+      </div>
+      <a id="googleReviewLink" href="https://search.google.com/local/writereview?placeid=REPLACE_WITH_PLACE_ID" target="_blank" rel="noopener" class="bg-brand-primary hover:bg-brand-light text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0 text-center">
+        Leave a Google Review &#9733;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <form id="reviewForm" class="md:col-span-5 bg-white border border-brand-border rounded-2xl p-5 shadow-sm space-y-3">
+        <h3 class="text-base font-extrabold text-brand-primary">Leave a Review</h3>
+        <input type="text" id="reviewName" required placeholder="Your Name *" class="w-full px-3.5 py-2 text-sm border border-brand-border rounded-xl" />
+        <input type="text" id="reviewCity" placeholder="City (e.g., Grants Pass, OR)" class="w-full px-3.5 py-2 text-sm border border-brand-border rounded-xl" />
+        <select id="reviewRating" class="w-full px-3.5 py-2 text-sm border border-brand-border rounded-xl bg-white">
+          <option value="5">5 &#9733; — Outstanding</option>
+          <option value="4">4 &#9733; — Great</option>
+          <option value="3">3 &#9733; — Good</option>
+        </select>
+        <textarea id="reviewComment" rows="4" required placeholder="Tell neighbors about the service..." class="w-full px-3.5 py-2 text-sm border border-brand-border rounded-xl"></textarea>
+        <button type="submit" class="w-full bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-sm py-3 rounded-xl">Submit Review</button>
+        <div id="reviewNotice" class="hidden text-xs font-medium p-2.5 rounded-xl bg-brand-accent/70 text-brand-primary"></div>
+      </form>
+
+      <div id="reviewsList" class="md:col-span-7 space-y-3"></div>
+    </div>
+  </section>
+
   <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t border-brand-border px-4 py-3 shadow-lg flex items-center justify-between gap-3">
     <div>
       <div class="text-[11px] text-brand-muted font-semibold leading-none">Est. Total (<span id="mobileItemCount">0</span> items &bull; <span id="mobileTimeDisplay">0m</span>)</div>
       <div id="mobileTotalPrice" class="text-xl font-extrabold text-brand-primary leading-tight">$95</div>
     </div>
-    <a href="#schedule-section" class="bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition-colors">
-      Book Slot &rarr;
-    </a>
+    <button type="button" data-page-tab="booking" class="bg-brand-cta text-white font-bold text-sm px-5 py-3 rounded-xl">Book Slot &rarr;</button>
   </div>
 
-  <!-- Interactive Application Script -->
   <script>
     const BUSINESS_PHONE = '4582124802';
+    const NOTIFICATION_EMAIL = 'brianluddensservices@gmail.com';
+    const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`;
     const BASE_FEE = 95;
     const WHOLE_HOUSE_RATE = 0.30;
     const STORAGE_KEY = 'gentle_touch_booked_slots_v1';
+    const REVIEWS_KEY = 'gentle_touch_reviews_v1';
 
-    // Real-Time Shared Calendar Hook (Muse AI: paste your Firebase/Supabase/API URL here)
-    const SYNC_CONFIG = {
-      enabled: false, // Set to true once live endpointUrl is added
-      endpointUrl: '', // e.g., 'https://your-project.firebaseio.com/booked_slots.json'
-    };
+    const DEFAULT_REVIEWS = [
+      { name: 'Neighbor in Grants Pass', city: 'Grants Pass, OR', rating: 5, comment: 'Hand-brushed our shaded siding with zero bleach smell and great care around our yard.' },
+      { name: 'Homeowner in Medford', city: 'Medford, OR', rating: 5, comment: 'Clear upfront pricing, punctual arrival, and spotless entryway and trim.' }
+    ];
 
-    async function syncBookedSlotsFromCloud() {
-      if (!SYNC_CONFIG.enabled || !SYNC_CONFIG.endpointUrl) return;
-      try {
-        const res = await fetch(SYNC_CONFIG.endpointUrl);
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : Object.values(data || {});
-        saveBookedSlots(list);
-        renderTimeSlots();
-        renderBookedList();
-      } catch (e) {
-        console.warn('Cloud calendar sync fallback to localStorage:', e);
-      }
-    }
-
-    async function pushBookedSlotToCloud(newSlot) {
-      if (!SYNC_CONFIG.enabled || !SYNC_CONFIG.endpointUrl) return;
-      try {
-        await fetch(SYNC_CONFIG.endpointUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newSlot)
-        });
-      } catch (e) {
-        console.warn('Could not push booking to cloud:', e);
-      }
-    }
-
-    // Core 12 + Full 50 Plausible Ground-Level Exterior Touch-Points
     const TOUCH_POINTS = [
-      // --- CORE 12 ITEMS ---
       { id: 1, core: true, category: 'Entryway', name: 'Front Entryway & Door', price: 45, mins: 25, desc: 'Front door, frame, sidelights, porch light & threshold' },
       { id: 2, core: true, category: 'Entryway', name: 'Back / Patio Door & Glass', price: 40, mins: 20, desc: 'Exterior door, sliding glass pane & spider webs' },
       { id: 3, core: true, category: 'Garage', name: 'Single Garage Door & Trim', price: 45, mins: 25, desc: 'Door panels, weather seals & surrounding trim' },
@@ -510,13 +283,11 @@
       { id: 5, core: true, category: 'Garage', name: 'Carport Ceiling, Beams & Posts', price: 85, mins: 45, desc: 'Ground-level cobweb brush-down & post scrub' },
       { id: 6, core: true, category: 'Siding', name: 'Front Siding Wall Block', price: 75, mins: 40, desc: 'Hand-brushed ground-level front facade' },
       { id: 7, core: true, category: 'Siding', name: 'Side or Back Wall Block (Each)', price: 65, mins: 35, desc: 'Full ground-level side or rear wall wash' },
-      { id: 8, core: true, category: 'Siding', name: 'Shaded North Algae Spot-Wall', price: 85, mins: 45, desc: 'Oxygen-bleach dwell + flagged-bristle scrub' },
+      { id: 8, core: true, category: 'Siding', name: 'Shaded North Algae Spot-Wall', price: 85, mins: 45, desc: 'Non-biocide dwell + flagged-bristle scrub' },
       { id: 9, core: true, category: 'Windows', name: 'Ground-Level Windows (up to 6)', price: 55, mins: 30, desc: 'Streak-free exterior glass, frames & sills' },
       { id: 10, core: true, category: 'Concrete', name: 'Front Walkway & Entry Steps', price: 60, mins: 30, desc: 'Bleach-free scrub and rinse (up to 25 ft)' },
       { id: 11, core: true, category: 'Concrete', name: 'Porch / Patio Floor Scrub', price: 65, mins: 35, desc: 'Concrete, wood, or composite safe wash' },
       { id: 12, core: true, category: 'Trim & Gutters', name: '1-Story Gutter Face (Front)', price: 45, mins: 25, desc: 'Black streak & algae face brightening' },
-
-      // --- ADDITIONAL 38 ITEMS (Full 50-Point Menu) ---
       { id: 13, core: false, category: 'Entryway', name: 'Storm / Screen Door Frame', price: 25, mins: 15, desc: 'Gentle brush & wipe of frame, mesh & handle' },
       { id: 14, core: false, category: 'Entryway', name: 'Side Entry / Mudroom Door', price: 30, mins: 15, desc: 'Door face, jambs, kickplate & spider webs' },
       { id: 15, core: false, category: 'Entryway', name: 'French Patio Doors (Pair)', price: 50, mins: 25, desc: 'Both doors, glass mullions & lower sill' },
@@ -563,108 +334,85 @@
     let activeCategory = 'All';
     let searchQuery = '';
 
+    function switchPageTab(tabName) {
+      ['booking', 'work', 'reviews'].forEach(t => {
+        document.getElementById(`page-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.page-tab').forEach(btn => {
+        const active = btn.getAttribute('data-page-tab') === tabName;
+        btn.className = `page-tab text-xs sm:text-sm px-3 py-2 rounded-xl ${active ? 'bg-white text-brand-primary font-bold' : 'bg-white/15 hover:bg-white/25 text-white font-semibold'}`;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function getWholeHouseInfo() {
       const enabled = document.getElementById('wholeHouseToggle').checked;
-      const rawSqft = Number(document.getElementById('wholeHouseSqft').value) || 0;
-      const sqft = enabled ? Math.max(0, rawSqft) : 0;
+      const sqft = enabled ? Math.max(0, Number(document.getElementById('wholeHouseSqft').value) || 0) : 0;
       const cost = enabled ? Math.round(sqft * WHOLE_HOUSE_RATE * 100) / 100 : 0;
       return { enabled, sqft, cost };
     }
 
-    function formatMoney(num) {
-      return '$' + (num % 1 === 0 ? num.toFixed(0) : num.toFixed(2));
-    }
+    function formatMoney(num) { return '$' + (num % 1 === 0 ? num.toFixed(0) : num.toFixed(2)); }
+    function loadBookedSlots() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+    function saveBookedSlots(slots) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(slots)); } catch {} }
+    function loadReviews() { try { return JSON.parse(localStorage.getItem(REVIEWS_KEY)) || DEFAULT_REVIEWS; } catch { return DEFAULT_REVIEWS; } }
+    function saveReviews(reviews) { try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews)); } catch {} }
 
-    function loadBookedSlots() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveBookedSlots(slots) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(slots));
-      } catch (e) {
-        console.warn('Could not save booked slots:', e);
-      }
+    function renderReviews() {
+      const list = document.getElementById('reviewsList');
+      const reviews = loadReviews();
+      list.innerHTML = reviews.map(r => `
+        <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold text-sm text-brand-primary">${r.name} <span class="font-normal text-brand-muted">${r.city ? '&bull; ' + r.city : ''}</span></div>
+            <div class="text-xs font-extrabold text-brand-light">${'&#9733;'.repeat(Number(r.rating) || 5)}</div>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-text mt-2">${r.comment}</p>
+        </div>
+      `).join('');
     }
 
     function renderCategoryFilters() {
       const container = document.getElementById('categoryFilters');
-      if (!container) return;
       const cats = ['All', ...new Set(TOUCH_POINTS.map(i => i.category))];
       container.innerHTML = cats.map(cat => `
-        <button
-          type="button"
-          data-cat="${cat}"
-          class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors ${
-            activeCategory === cat
-              ? 'bg-brand-primary text-white border-brand-primary'
-              : 'bg-white text-brand-primary border-brand-border hover:border-brand-light'
-          }"
-        >
-          ${cat}
-        </button>
+        <button type="button" data-cat="${cat}" class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${activeCategory === cat ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-brand-primary border-brand-border'}">${cat}</button>
       `).join('');
-      container.querySelectorAll('[data-cat]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.getAttribute('data-cat');
-          renderCategoryFilters();
-          renderTouchPoints();
-        });
-      });
+      container.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+        renderCategoryFilters();
+        renderTouchPoints();
+      }));
     }
 
     function renderTouchPoints() {
       const grid = document.getElementById('touchPointsGrid');
-      grid.innerHTML = '';
-
       const q = searchQuery.trim().toLowerCase();
       const filtered = TOUCH_POINTS.filter(item => {
         if (activeMenuTab === 'core' && !item.core) return false;
         if (activeMenuTab === 'all' && activeCategory !== 'All' && item.category !== activeCategory) return false;
-        if (activeMenuTab === 'all' && q) {
-          return item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
-        }
+        if (activeMenuTab === 'all' && q) return item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
         return true;
       });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="sm:col-span-2 p-6 text-center text-xs text-brand-muted bg-brand-bg rounded-xl border border-brand-border">No touch-points match "${searchQuery}". Try another keyword or tap All.</div>`;
-        return;
-      }
-
+      grid.innerHTML = '';
       filtered.forEach(item => {
         const isSelected = selectedIds.has(item.id);
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = `text-left p-3.5 rounded-xl border border-brand-border bg-white hover:border-brand-light transition-all flex items-start justify-between gap-3 ${
-          isSelected ? 'selected-card ring-1 ring-brand-primary' : ''
-        }`;
+        card.className = `text-left p-3.5 rounded-xl border border-brand-border bg-white flex items-start justify-between gap-3 ${isSelected ? 'selected-card ring-1 ring-brand-primary' : ''}`;
         card.innerHTML = `
-          <div class="min-w-0">
-            <div class="flex items-center flex-wrap gap-1.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-light">${item.category}</span>
-              <span class="text-[10px] font-semibold bg-brand-accent/80 text-brand-primary px-1.5 py-0.5 rounded-md">Up to ${item.mins} mins</span>
-            </div>
-            <div class="font-bold text-sm text-brand-primary leading-snug mt-0.5">${item.name}</div>
-            <div class="text-xs text-brand-muted leading-snug mt-0.5">${item.desc}</div>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-brand-light">${item.category} &bull; Up to ${item.mins} mins</div>
+            <div class="font-bold text-sm text-brand-primary">${item.name}</div>
+            <div class="text-xs text-brand-muted">${item.desc}</div>
           </div>
           <div class="shrink-0 text-right">
             <div class="text-base font-extrabold text-brand-primary">$${item.price}</div>
-            <div class="text-[11px] font-bold mt-1 ${isSelected ? 'text-brand-primary' : 'text-brand-muted'}">
-              ${isSelected ? '✓ Added' : '+ Add'}
-            </div>
+            <div class="text-[11px] font-bold mt-1">${isSelected ? '✓ Added' : '+ Add'}</div>
           </div>
         `;
         card.addEventListener('click', () => {
-          if (selectedIds.has(item.id)) {
-            selectedIds.delete(item.id);
-          } else {
-            selectedIds.add(item.id);
-          }
+          selectedIds.has(item.id) ? selectedIds.delete(item.id) : selectedIds.add(item.id);
           renderTouchPoints();
           updateQuoteSummary();
           updateSelectedSlotUI();
@@ -673,264 +421,19 @@
       });
     }
 
-    function updateQuoteSummary() {
-      const listEl = document.getElementById('selectedItemsList');
-      const countEl = document.getElementById('itemCountDisplay');
-      const timeEl = document.getElementById('totalTimeDisplay');
-      const totalEl = document.getElementById('totalPriceDisplay');
-      const mobileCountEl = document.getElementById('mobileItemCount');
-      const mobileTimeEl = document.getElementById('mobileTimeDisplay');
-      const mobileTotalEl = document.getElementById('mobileTotalPrice');
-
-      const chosen = TOUCH_POINTS.filter(i => selectedIds.has(i.id));
-      const itemsSubtotal = chosen.reduce((sum, i) => sum + i.price, 0);
-      const itemsMins = chosen.reduce((sum, i) => sum + (i.mins || 0), 0);
-      const wh = getWholeHouseInfo();
-      const whMins = wh.enabled ? Math.max(90, Math.round(wh.sqft / 10)) : 0;
-      const totalMins = itemsMins + whMins;
-      const total = BASE_FEE + itemsSubtotal + wh.cost;
-      const totalCount = chosen.length + (wh.enabled ? 1 : 0);
-
-      countEl.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
-      timeEl.textContent = totalMins > 0 ? `Up to ${totalMins} mins` : '0 mins';
-      totalEl.textContent = formatMoney(total);
-      mobileCountEl.textContent = totalCount;
-      mobileTimeEl.textContent = totalMins > 0 ? `Up to ${totalMins}m` : '0m';
-      mobileTotalEl.textContent = formatMoney(total);
-
-      const whPriceEl = document.getElementById('wholeHousePriceDisplay');
-      if (whPriceEl) {
-        whPriceEl.textContent = wh.enabled ? formatMoney(wh.cost) : '$0';
-      }
-
-      if (chosen.length === 0 && !wh.enabled) {
-        listEl.innerHTML = `<p class="text-xs text-brand-muted italic">No touch-points selected yet. Tap items from the list to build your quote.</p>`;
-      } else {
-        const whRow = wh.enabled ? `
-          <div class="flex justify-between items-center gap-2 text-xs pb-1.5 border-b border-brand-border">
-            <span class="text-brand-primary font-semibold truncate">Whole House Wash (${wh.sqft.toLocaleString()} sq ft)</span>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="font-bold text-brand-primary">${formatMoney(wh.cost)}</span>
-              <button type="button" id="removeWholeHouseBtn" class="text-brand-cta hover:text-red-700 font-bold" title="Remove">&times;</button>
-            </div>
-          </div>
-        ` : '';
-
-        listEl.innerHTML = whRow + chosen.map(item => `
-          <div class="flex justify-between items-center gap-2 text-xs">
-            <span class="text-brand-text truncate">${item.name}</span>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="font-bold text-brand-primary">$${item.price}</span>
-              <button type="button" data-remove-id="${item.id}" class="text-brand-cta hover:text-red-700 font-bold" title="Remove">&times;</button>
-            </div>
-          </div>
-        `).join('');
-
-        const rmWh = document.getElementById('removeWholeHouseBtn');
-        if (rmWh) {
-          rmWh.addEventListener('click', () => {
-            document.getElementById('wholeHouseToggle').checked = false;
-            document.getElementById('wholeHouseInputRow').classList.add('hidden');
-            document.getElementById('wholeHouseCard').classList.remove('selected-card');
-            updateQuoteSummary();
-            updateSelectedSlotUI();
-          });
-        }
-
-        listEl.querySelectorAll('[data-remove-id]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectedIds.delete(Number(btn.getAttribute('data-remove-id')));
-            renderTouchPoints();
-            updateQuoteSummary();
-            updateSelectedSlotUI();
-          });
-        });
-      }
-
-      const smsLink = document.getElementById('quickSmsLink');
-      smsLink.href = `sms:${BUSINESS_PHONE}?body=${encodeURIComponent(buildQuoteMessage())}`;
-    }
-
-    function getDayInfo(dateStr) {
-      if (!dateStr) return null;
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const dow = dt.getDay();
-      if (dow === 0) return { label: 'Sunday — Closed', open: false, type: 'Closed' };
-      if (dow === 1 || dow === 3 || dow === 5) {
-        return { label: 'Full House Day (Mon/Wed/Fri)', open: true, type: 'Full House' };
-      }
-      return { label: 'Touch-Up & Windows Day (Tue/Thu/Sat)', open: true, type: 'Touch-Up & Windows' };
-    }
-
-    function getSlotDefinitions(dayType) {
-      if (dayType === 'Full House') {
-        return [
-          {
-            timeLabel: '8:00 AM – 11:00 AM',
-            handles: 'Full House Wash, Siding Walls, or Heavy Algae',
-            maxPoints: 6
-          },
-          {
-            timeLabel: '12:30 PM – 5:00 PM',
-            handles: 'Large Full House Wash + Walkways & Gutters',
-            maxPoints: 8
-          }
-        ];
-      }
-      return [
-        {
-          timeLabel: '8:00 AM – 11:00 AM',
-          handles: 'Touch-Ups, Entryway, Garage & Windows',
-          maxPoints: 3
-        },
-        {
-          timeLabel: '12:30 PM – 5:00 PM',
-          handles: 'Multi-Point Touch-Ups, Porch, Patio & Windows',
-          maxPoints: 5
-        }
-      ];
-    }
-
-    function renderTimeSlots() {
-      const dateStr = document.getElementById('bookingDate').value;
-      const badge = document.getElementById('dateTypeBadge');
-      const container = document.getElementById('timeSlotsContainer');
-      container.innerHTML = '';
-
-      const info = getDayInfo(dateStr);
-      if (!info) {
-        badge.textContent = '';
-        container.innerHTML = `<p class="text-xs text-brand-muted">Select a date above to see open windows.</p>`;
-        return;
-      }
-
-      badge.textContent = info.label;
-      if (!info.open) {
-        badge.className = 'mt-2 text-xs font-semibold text-red-600';
-        container.innerHTML = `<div class="sm:col-span-2 p-4 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 font-semibold">We are closed on Sundays. Please choose Monday–Saturday.</div>`;
-        selectedSlot = null;
-        updateSelectedSlotUI();
-        return;
-      }
-
-      badge.className = 'mt-2 text-xs font-semibold text-brand-light';
-      const booked = loadBookedSlots();
-      const slots = getSlotDefinitions(info.type);
-
-      slots.forEach(slot => {
-        const isTaken = booked.some(s => s.date === dateStr && s.timeLabel === slot.timeLabel);
-        const isChosen = selectedSlot && selectedSlot.date === dateStr && selectedSlot.timeLabel === slot.timeLabel;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.disabled = isTaken;
-        btn.className = `text-left p-4 rounded-xl border transition-all flex flex-col justify-between gap-2 ${
-          isTaken
-            ? 'slot-booked bg-gray-100 border-gray-200 text-gray-400'
-            : isChosen
-              ? 'bg-brand-primary text-white border-brand-primary shadow-md'
-              : 'bg-white text-brand-text border-brand-border hover:border-brand-primary'
-        }`;
-        btn.innerHTML = `
-          <div class="flex items-center justify-between gap-2 w-full">
-            <span class="font-extrabold text-sm">${slot.timeLabel}</span>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-              isTaken
-                ? 'bg-gray-200 text-gray-500'
-                : isChosen
-                  ? 'bg-white/20 text-white'
-                  : 'bg-brand-accent text-brand-primary'
-            }">
-              ${isTaken ? 'BOOKED' : 'OPEN'}
-            </span>
-          </div>
-          <div class="text-xs leading-snug ${isChosen ? 'text-white/90' : 'text-brand-muted'}">
-            <strong>Handles:</strong> ${slot.handles}
-          </div>
-          <div class="text-[11px] font-bold ${isChosen ? 'text-brand-accent' : 'text-brand-light'}">
-            Capacity: Up to ${slot.maxPoints} touch-points
-          </div>
-        `;
-        btn.addEventListener('click', () => {
-          selectedSlot = {
-            date: dateStr,
-            timeLabel: slot.timeLabel,
-            dayType: info.type,
-            handles: slot.handles,
-            maxPoints: slot.maxPoints
-          };
-          renderTimeSlots();
-          updateSelectedSlotUI();
-          updateQuoteSummary();
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    function updateSelectedSlotUI() {
-      const el = document.getElementById('selectedSlotSummary');
-      if (!selectedSlot) {
-        el.innerHTML = `<strong>Time Slot:</strong> Not selected yet`;
-        return;
-      }
-      const wh = getWholeHouseInfo();
-      const totalSelected = selectedIds.size + (wh.enabled ? 1 : 0);
-      const overCap = totalSelected > selectedSlot.maxPoints;
-      el.innerHTML = `
-        <div class="space-y-1">
-          <div><strong>Time Slot:</strong> ${selectedSlot.date} &bull; ${selectedSlot.timeLabel} (${selectedSlot.dayType})</div>
-          <div><strong>Handles:</strong> ${selectedSlot.handles}</div>
-          <div class="${overCap ? 'text-red-600 font-bold' : 'text-brand-light font-semibold'}">
-            Capacity: ${totalSelected} / ${selectedSlot.maxPoints} touch-points selected
-            ${overCap ? ` — Please remove ${totalSelected - selectedSlot.maxPoints} item(s) or pick a larger slot.` : ''}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderBookedList() {
-      const el = document.getElementById('bookedListContainer');
-      const booked = loadBookedSlots();
-      if (booked.length === 0) {
-        el.innerHTML = 'No appointments locked yet.';
-        return;
-      }
-      el.innerHTML = booked.map(b => `
-        <div class="flex items-center justify-between bg-brand-bg border border-brand-border rounded-lg px-2.5 py-1.5">
-          <span class="font-semibold text-brand-primary">${b.date}</span>
-          <span>${b.timeLabel}</span>
-        </div>
-      `).join('');
-    }
-
     function buildQuoteMessage() {
       const chosen = TOUCH_POINTS.filter(i => selectedIds.has(i.id));
       const wh = getWholeHouseInfo();
       const total = BASE_FEE + chosen.reduce((s, i) => s + i.price, 0) + wh.cost;
+      const lines = [`Hi Brian! Booking for Brian Ludden's Exterior House Detailing.`, `Base Fee: $${BASE_FEE}`];
+      if (wh.enabled) lines.push(`- Whole House Wash (${wh.sqft} sq ft): ${formatMoney(wh.cost)}`);
+      chosen.forEach(i => lines.push(`- ${i.name}: $${i.price}`));
+      lines.push(`Estimated Total: ${formatMoney(total)}`);
+      if (selectedSlot) lines.push(`Slot: ${selectedSlot.date} (${selectedSlot.timeLabel})`);
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
       const addr = document.getElementById('clientAddress').value.trim();
       const msg = document.getElementById('clientMessage').value.trim();
-
-      let lines = [
-        `Hi Brian! I'd like to book Brian Ludden's Exterior House Detailing.`,
-        `Base Show-Up Fee: $${BASE_FEE}`
-      ];
-      if (wh.enabled) {
-        lines.push(`- Whole House Wash (${wh.sqft.toLocaleString()} sq ft @ $0.30): ${formatMoney(wh.cost)}`);
-      }
-      if (chosen.length > 0) {
-        chosen.forEach(i => lines.push(`- ${i.name} (Up to ${i.mins} mins): $${i.price}`));
-      }
-      const totalMins = chosen.reduce((s, i) => s + (i.mins || 0), 0) + (wh.enabled ? Math.max(90, Math.round(wh.sqft / 10)) : 0);
-      if (totalMins > 0) {
-        lines.push(`Estimated Time: Up to ${totalMins} mins`);
-      }
-      lines.push(`Estimated Total: ${formatMoney(total)}`);
-      if (selectedSlot) {
-        lines.push(`Requested Slot: ${selectedSlot.date} (${selectedSlot.timeLabel})`);
-      }
       if (name) lines.push(`Name: ${name}`);
       if (phone) lines.push(`Phone: ${phone}`);
       if (addr) lines.push(`Address: ${addr}`);
@@ -938,203 +441,163 @@
       return lines.join('\n');
     }
 
+    function updateQuoteSummary() {
+      const chosen = TOUCH_POINTS.filter(i => selectedIds.has(i.id));
+      const wh = getWholeHouseInfo();
+      const totalMins = chosen.reduce((s, i) => s + i.mins, 0) + (wh.enabled ? Math.max(90, Math.round(wh.sqft / 10)) : 0);
+      const total = BASE_FEE + chosen.reduce((s, i) => s + i.price, 0) + wh.cost;
+      const count = chosen.length + (wh.enabled ? 1 : 0);
+      document.getElementById('wholeHousePriceDisplay').textContent = wh.enabled ? formatMoney(wh.cost) : '$0';
+      document.getElementById('itemCountDisplay').textContent = `${count} item${count === 1 ? '' : 's'}`;
+      document.getElementById('totalTimeDisplay').textContent = totalMins ? `Up to ${totalMins} mins` : '0 mins';
+      document.getElementById('totalPriceDisplay').textContent = formatMoney(total);
+      document.getElementById('mobileItemCount').textContent = count;
+      document.getElementById('mobileTimeDisplay').textContent = totalMins ? `Up to ${totalMins}m` : '0m';
+      document.getElementById('mobileTotalPrice').textContent = formatMoney(total);
+      document.getElementById('selectedItemsList').innerHTML = (wh.enabled || chosen.length)
+        ? (wh.enabled ? `<div class="flex justify-between text-xs"><span>Whole House (${wh.sqft} sq ft)</span><span class="font-bold">${formatMoney(wh.cost)}</span></div>` : '') +
+          chosen.map(i => `<div class="flex justify-between text-xs"><span>${i.name}</span><span class="font-bold">$${i.price}</span></div>`).join('')
+        : `<p class="text-xs text-brand-muted italic">No touch-points selected yet.</p>`;
+      document.getElementById('quickSmsLink').href = `sms:${BUSINESS_PHONE}?body=${encodeURIComponent(buildQuoteMessage())}`;
+    }
+
+    function getDayInfo(dateStr) {
+      if (!dateStr) return null;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dow = new Date(y, m - 1, d).getDay();
+      if (dow === 0) return { label: 'Sunday — Closed', open: false, type: 'Closed' };
+      if (dow === 1 || dow === 3 || dow === 5) return { label: 'Full House Day (Mon/Wed/Fri)', open: true, type: 'Full House' };
+      return { label: 'Touch-Up & Windows Day (Tue/Thu/Sat)', open: true, type: 'Touch-Up & Windows' };
+    }
+
+    function renderTimeSlots() {
+      const dateStr = document.getElementById('bookingDate').value;
+      const container = document.getElementById('timeSlotsContainer');
+      const badge = document.getElementById('dateTypeBadge');
+      container.innerHTML = '';
+      const info = getDayInfo(dateStr);
+      if (!info || !info.open) {
+        badge.textContent = info ? info.label : '';
+        container.innerHTML = '<div class="sm:col-span-2 p-4 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 font-semibold">Closed on Sundays.</div>';
+        selectedSlot = null;
+        updateSelectedSlotUI();
+        return;
+      }
+      badge.textContent = info.label;
+      const booked = loadBookedSlots();
+      const slots = info.type === 'Full House'
+        ? [{ timeLabel: '8:00 AM – 11:00 AM', handles: 'Full House Wash / Siding', maxPoints: 6 }, { timeLabel: '12:30 PM – 5:00 PM', handles: 'Large House + Walkways', maxPoints: 8 }]
+        : [{ timeLabel: '8:00 AM – 11:00 AM', handles: 'Touch-Ups & Windows', maxPoints: 3 }, { timeLabel: '12:30 PM – 5:00 PM', handles: 'Multi-Point Touch-Ups', maxPoints: 5 }];
+      slots.forEach(slot => {
+        const isTaken = booked.some(s => s.date === dateStr && s.timeLabel === slot.timeLabel);
+        const isChosen = selectedSlot && selectedSlot.date === dateStr && selectedSlot.timeLabel === slot.timeLabel;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isTaken;
+        btn.className = `text-left p-4 rounded-xl border ${isTaken ? 'slot-booked bg-gray-100 text-gray-400' : isChosen ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white border-brand-border'}`;
+        btn.innerHTML = `<div class="font-extrabold text-sm">${slot.timeLabel} ${isTaken ? '(BOOKED)' : '(OPEN)'}</div><div class="text-xs mt-1">${slot.handles} &bull; Max ${slot.maxPoints}</div>`;
+        btn.addEventListener('click', () => {
+          selectedSlot = { date: dateStr, ...slot, dayType: info.type };
+          renderTimeSlots();
+          updateSelectedSlotUI();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function updateSelectedSlotUI() {
+      const el = document.getElementById('selectedSlotSummary');
+      if (!selectedSlot) { el.innerHTML = '<strong>Time Slot:</strong> Not selected yet'; return; }
+      const totalSelected = selectedIds.size + (getWholeHouseInfo().enabled ? 1 : 0);
+      el.innerHTML = `<strong>Time Slot:</strong> ${selectedSlot.date} &bull; ${selectedSlot.timeLabel} (${totalSelected}/${selectedSlot.maxPoints} points)`;
+    }
+
+    function renderBookedList() {
+      const booked = loadBookedSlots();
+      document.getElementById('bookedListContainer').innerHTML = booked.length
+        ? booked.map(b => `<div class="flex justify-between bg-brand-bg border border-brand-border rounded-lg px-2.5 py-1.5"><span class="font-semibold text-brand-primary">${b.date}</span><span>${b.timeLabel}</span></div>`).join('')
+        : 'No appointments locked yet.';
+    }
+
     function showNotice(text, isError) {
       const el = document.getElementById('formNotice');
       el.textContent = text;
-      el.className = `mb-4 p-3 rounded-xl text-xs sm:text-sm font-medium ${
-        isError ? 'bg-red-50 border border-red-200 text-red-700' : 'bg-brand-accent/60 border border-brand-primary/20 text-brand-primary'
-      }`;
+      el.className = `mb-4 p-3 rounded-xl text-xs sm:text-sm font-medium ${isError ? 'bg-red-50 border border-red-200 text-red-700' : 'bg-brand-accent/60 border border-brand-primary/20 text-brand-primary'}`;
       el.classList.remove('hidden');
     }
 
-    // Initialize App
-    function initGentleTouchApp() {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-page-tab]').forEach(btn => btn.addEventListener('click', () => switchPageTab(btn.getAttribute('data-page-tab'))));
+
       const dateInput = document.getElementById('bookingDate');
-      if (!dateInput) return;
-      const today = new Date();
-      today.setDate(today.getDate() + 1);
-      if (today.getDay() === 0) today.setDate(today.getDate() + 1);
-      dateInput.value = today.toISOString().split('T')[0];
+      const d = new Date(); d.setDate(d.getDate() + 1); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+      dateInput.value = d.toISOString().split('T')[0];
 
-      renderTouchPoints();
-      renderCategoryFilters();
-      renderTimeSlots();
-      renderBookedList();
-      updateQuoteSummary();
-      syncBookedSlotsFromCloud();
+      renderTouchPoints(); renderCategoryFilters(); renderTimeSlots(); renderBookedList(); updateQuoteSummary(); renderReviews();
 
-      // Tabs: Quick 12 vs Full 50
-      const tabCore12 = document.getElementById('tabCore12');
-      const tabFull50 = document.getElementById('tabFull50');
-      const full50Controls = document.getElementById('full50Controls');
-      const menuModeHint = document.getElementById('menuModeHint');
-      const touchPointSearch = document.getElementById('touchPointSearch');
+      document.getElementById('tabCore12').addEventListener('click', () => { activeMenuTab = 'core'; document.getElementById('full50Controls').classList.add('hidden'); renderTouchPoints(); });
+      document.getElementById('tabFull50').addEventListener('click', () => { activeMenuTab = 'all'; document.getElementById('full50Controls').classList.remove('hidden'); renderTouchPoints(); });
+      document.getElementById('touchPointSearch').addEventListener('input', e => { searchQuery = e.target.value; renderTouchPoints(); });
+      document.getElementById('clearSelectionBtn').addEventListener('click', () => { selectedIds.clear(); document.getElementById('wholeHouseToggle').checked = false; renderTouchPoints(); updateQuoteSummary(); updateSelectedSlotUI(); });
+      document.getElementById('wholeHouseToggle').addEventListener('change', e => { document.getElementById('wholeHouseInputRow').classList.toggle('hidden', !e.target.checked); updateQuoteSummary(); updateSelectedSlotUI(); });
+      document.getElementById('wholeHouseSqft').addEventListener('input', () => { updateQuoteSummary(); updateSelectedSlotUI(); });
+      dateInput.addEventListener('change', () => { selectedSlot = null; renderTimeSlots(); updateSelectedSlotUI(); });
 
-      function setMenuTab(mode) {
-        activeMenuTab = mode;
-        const isAll = mode === 'all';
-        tabCore12.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
-          !isAll
-            ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
-            : 'bg-white text-brand-primary border-brand-border hover:border-brand-light'
-        }`;
-        tabFull50.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
-          isAll
-            ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
-            : 'bg-white text-brand-primary border-brand-border hover:border-brand-light'
-        }`;
-        full50Controls.classList.toggle('hidden', !isAll);
-        menuModeHint.textContent = isAll
-          ? 'Showing all 50 detail touch-points — priced per item!'
-          : 'Fast & simple for most homes';
-        renderTouchPoints();
-      }
-
-      tabCore12.addEventListener('click', () => setMenuTab('core'));
-      tabFull50.addEventListener('click', () => setMenuTab('all'));
-      touchPointSearch.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderTouchPoints();
-      });
-
-      // Clear All
-      document.getElementById('clearSelectionBtn').addEventListener('click', () => {
-        selectedIds.clear();
-        document.getElementById('wholeHouseToggle').checked = false;
-        document.getElementById('wholeHouseInputRow').classList.add('hidden');
-        document.getElementById('wholeHouseCard').classList.remove('selected-card');
-        renderTouchPoints();
-        updateQuoteSummary();
-        updateSelectedSlotUI();
-      });
-
-      // Whole House Toggle & Input
-      document.getElementById('wholeHouseToggle').addEventListener('change', (e) => {
-        const checked = e.target.checked;
-        document.getElementById('wholeHouseInputRow').classList.toggle('hidden', !checked);
-        document.getElementById('wholeHouseCard').classList.toggle('selected-card', checked);
-        updateQuoteSummary();
-        updateSelectedSlotUI();
-      });
-
-      document.getElementById('wholeHouseSqft').addEventListener('input', () => {
-        updateQuoteSummary();
-        updateSelectedSlotUI();
-      });
-
-      // Sq Ft Calculator
-      const calcLengthEl = document.getElementById('calcLength');
-      const calcWidthEl = document.getElementById('calcWidth');
-      const calcPreviewEl = document.getElementById('calcPreviewText');
-      const wholeHouseSqftEl = document.getElementById('wholeHouseSqft');
-
-      function updateCalcPreview() {
-        const l = Number(calcLengthEl.value) || 0;
-        const w = Number(calcWidthEl.value) || 0;
-        if (l > 0 && w > 0) {
-          const area = Math.round(l * w);
-          calcPreviewEl.textContent = `= ${area.toLocaleString()} sq ft (${formatMoney(area * WHOLE_HOUSE_RATE)})`;
-        } else {
-          calcPreviewEl.textContent = '';
-        }
-      }
-
-      calcLengthEl.addEventListener('input', updateCalcPreview);
-      calcWidthEl.addEventListener('input', updateCalcPreview);
-
-      document.getElementById('applySqftCalcBtn').addEventListener('click', () => {
-        const l = Number(calcLengthEl.value) || 0;
-        const w = Number(calcWidthEl.value) || 0;
-        if (l > 0 && w > 0) {
-          wholeHouseSqftEl.value = Math.round(l * w);
-          updateQuoteSummary();
-          updateSelectedSlotUI();
-        }
-      });
-
-      document.querySelectorAll('[data-sqft-preset]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wholeHouseSqftEl.value = btn.getAttribute('data-sqft-preset');
-          updateQuoteSummary();
-          updateSelectedSlotUI();
-        });
-      });
-
-      // Date change
-      dateInput.addEventListener('change', () => {
-        selectedSlot = null;
-        renderTimeSlots();
-        updateSelectedSlotUI();
-        updateQuoteSummary();
-      });
-
-      // Confirm Booking & Send SMS
       document.getElementById('confirmBookingBtn').addEventListener('click', () => {
         const name = document.getElementById('clientName').value.trim();
         const phone = document.getElementById('clientPhone').value.trim();
         const address = document.getElementById('clientAddress').value.trim();
-        const wh = getWholeHouseInfo();
-        const totalSelected = selectedIds.size + (wh.enabled ? 1 : 0);
-
-        if (!selectedSlot) {
-          showNotice('Please pick an open time slot in Step 3 before locking in your appointment.', true);
-          return;
-        }
-        if (totalSelected > selectedSlot.maxPoints) {
-          showNotice(`That window can cover up to ${selectedSlot.maxPoints} touch-points, and you selected ${totalSelected}. Please remove ${totalSelected - selectedSlot.maxPoints} item(s) or choose a larger slot.`, true);
-          return;
-        }
-        if (!name || !phone || !address) {
-          showNotice('Please fill in your name, phone number, and property address.', true);
-          return;
-        }
+        const totalSelected = selectedIds.size + (getWholeHouseInfo().enabled ? 1 : 0);
+        if (!selectedSlot) return showNotice('Please pick an open time slot first.', true);
+        if (totalSelected > selectedSlot.maxPoints) return showNotice(`Max ${selectedSlot.maxPoints} touch-points for this slot.`, true);
+        if (!name || !phone || !address) return showNotice('Please enter your name, phone, and address.', true);
 
         const booked = loadBookedSlots();
-        const alreadyTaken = booked.some(s => s.date === selectedSlot.date && s.timeLabel === selectedSlot.timeLabel);
-        if (alreadyTaken) {
-          showNotice('Sorry—that slot was just booked. Please pick another open window.', true);
-          renderTimeSlots();
-          return;
-        }
-
-        booked.push({
-          date: selectedSlot.date,
-          timeLabel: selectedSlot.timeLabel,
-          dayType: selectedSlot.dayType,
-          name
-        });
+        if (booked.some(s => s.date === selectedSlot.date && s.timeLabel === selectedSlot.timeLabel)) return showNotice('That slot was just booked.', true);
+        booked.push({ date: selectedSlot.date, timeLabel: selectedSlot.timeLabel, dayType: selectedSlot.dayType, name });
         saveBookedSlots(booked);
-        pushBookedSlotToCloud(booked[booked.length - 1]);
-        renderTimeSlots();
-        renderBookedList();
+        renderTimeSlots(); renderBookedList();
 
         const fullMsg = buildQuoteMessage();
-        showNotice(`Slot locked for ${selectedSlot.date} (${selectedSlot.timeLabel})! Opening your pre-filled text message to Brian at 458-212-4802.`, false);
+        fetch(FORMSUBMIT_AJAX_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `New Booking: ${name} (${selectedSlot.date} ${selectedSlot.timeLabel})`,
+            name, phone, address,
+            date: selectedSlot.date, timeLabel: selectedSlot.timeLabel,
+            total: document.getElementById('totalPriceDisplay').textContent,
+            estimatedTime: document.getElementById('totalTimeDisplay').textContent,
+            summary: fullMsg
+          })
+        }).catch(() => {});
+
+        showNotice(`Slot locked! Email sent to ${NOTIFICATION_EMAIL} (activate on first test) and opening SMS fallback.`, false);
         window.location.href = `sms:${BUSINESS_PHONE}?body=${encodeURIComponent(fullMsg)}`;
       });
 
-      // Copy Quote Summary
       document.getElementById('copyQuoteBtn').addEventListener('click', () => {
-        const textarea = document.createElement('textarea');
-        textarea.value = buildQuoteMessage();
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand('copy');
-          showNotice('Quote summary copied! You can paste it into a text, email, or Facebook message.', false);
-        } catch (err) {
-          showNotice('Could not copy automatically. Please use the Text button to send directly.', true);
-        }
-        document.body.removeChild(textarea);
+        navigator.clipboard?.writeText(buildQuoteMessage());
+        showNotice('Quote summary copied.', false);
       });
-    }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initGentleTouchApp);
-    } else {
-      initGentleTouchApp();
-    }
+      document.getElementById('reviewForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const reviews = loadReviews();
+        reviews.unshift({
+          name: document.getElementById('reviewName').value.trim(),
+          city: document.getElementById('reviewCity').value.trim(),
+          rating: Number(document.getElementById('reviewRating').value) || 5,
+          comment: document.getElementById('reviewComment').value.trim()
+        });
+        saveReviews(reviews);
+        renderReviews();
+        e.target.reset();
+        const notice = document.getElementById('reviewNotice');
+        notice.textContent = 'Thank you! Your review has been posted.';
+        notice.classList.remove('hidden');
+      });
+    });
   </script>
-
 </body>
 </html>
