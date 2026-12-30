@@ -147,7 +147,7 @@
           </div>
           <div id="formNotice" class="hidden mb-4 p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
           <div class="flex flex-col sm:flex-row gap-3">
-            <button type="button" id="confirmBookingBtn" class="flex-1 bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-md">Lock In Slot, Email &amp; Text</button>
+            <button type="button" id="confirmBookingBtn" class="flex-1 bg-brand-cta hover:bg-brand-ctaHover text-white font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-md">Lock In Slot &amp; Send Email</button>
             <button type="button" id="copyQuoteBtn" class="bg-brand-accent/70 hover:bg-brand-accent text-brand-primary font-bold text-sm py-3.5 px-5 rounded-xl border border-brand-primary/20">Copy Quote Summary</button>
           </div>
         </section>
@@ -166,7 +166,7 @@
           <div id="selectedSlotSummary" class="mt-4 bg-brand-bg border border-brand-border rounded-xl p-3 text-xs text-brand-muted"><strong>Time Slot:</strong> Not selected yet</div>
           <div class="mt-4 flex flex-col gap-2">
             <a href="tel:4582124802" class="text-center bg-brand-primary text-white font-bold text-sm py-3 rounded-xl">Call Brian: 458-212-4802</a>
-            <a href="sms:4582124802" id="quickSmsLink" class="text-center bg-brand-accent/60 text-brand-primary font-bold text-sm py-2.5 rounded-xl">Text Brian Directly</a>
+            <a href="mailto:brianluddensservices@gmail.com?subject=Exterior%20Detailing%20Question" id="quickEmailLink" class="text-center bg-brand-accent/60 text-brand-primary font-bold text-sm py-2.5 rounded-xl">Email Brian Directly</a>
           </div>
         </div>
         <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-sm">
@@ -458,7 +458,7 @@
         ? (wh.enabled ? `<div class="flex justify-between text-xs"><span>Whole House (${wh.sqft} sq ft)</span><span class="font-bold">${formatMoney(wh.cost)}</span></div>` : '') +
           chosen.map(i => `<div class="flex justify-between text-xs"><span>${i.name}</span><span class="font-bold">$${i.price}</span></div>`).join('')
         : `<p class="text-xs text-brand-muted italic">No touch-points selected yet.</p>`;
-      document.getElementById('quickSmsLink').href = `sms:${BUSINESS_PHONE}?body=${encodeURIComponent(buildQuoteMessage())}`;
+      document.getElementById('quickEmailLink').href = `mailto:${NOTIFICATION_EMAIL}?subject=${encodeURIComponent('Exterior Detailing Quote Request')}&body=${encodeURIComponent(buildQuoteMessage())}`;
     }
 
     function getDayInfo(dateStr) {
@@ -543,7 +543,7 @@
       document.getElementById('wholeHouseSqft').addEventListener('input', () => { updateQuoteSummary(); updateSelectedSlotUI(); });
       dateInput.addEventListener('change', () => { selectedSlot = null; renderTimeSlots(); updateSelectedSlotUI(); });
 
-      document.getElementById('confirmBookingBtn').addEventListener('click', () => {
+      document.getElementById('confirmBookingBtn').addEventListener('click', async () => {
         const name = document.getElementById('clientName').value.trim();
         const phone = document.getElementById('clientPhone').value.trim();
         const address = document.getElementById('clientAddress').value.trim();
@@ -559,21 +559,24 @@
         renderTimeSlots(); renderBookedList();
 
         const fullMsg = buildQuoteMessage();
-        fetch(FORMSUBMIT_AJAX_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: `New Booking: ${name} (${selectedSlot.date} ${selectedSlot.timeLabel})`,
-            name, phone, address,
-            date: selectedSlot.date, timeLabel: selectedSlot.timeLabel,
-            total: document.getElementById('totalPriceDisplay').textContent,
-            estimatedTime: document.getElementById('totalTimeDisplay').textContent,
-            summary: fullMsg
-          })
-        }).catch(() => {});
-
-        showNotice(`Slot locked! Email sent to ${NOTIFICATION_EMAIL} (activate on first test) and opening SMS fallback.`, false);
-        window.location.href = `sms:${BUSINESS_PHONE}?body=${encodeURIComponent(fullMsg)}`;
+        try {
+          const res = await fetch(FORMSUBMIT_AJAX_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: `New Booking: ${name} (${selectedSlot.date} ${selectedSlot.timeLabel})`,
+              name, phone, address,
+              date: selectedSlot.date, timeLabel: selectedSlot.timeLabel,
+              total: document.getElementById('totalPriceDisplay').textContent,
+              estimatedTime: document.getElementById('totalTimeDisplay').textContent,
+              summary: fullMsg
+            })
+          });
+          if (!res.ok) throw new Error('Request failed');
+          showNotice(`Slot locked! Booking emailed to ${NOTIFICATION_EMAIL} (check inbox/spam to activate if first time).`, false);
+        } catch {
+          showNotice(`Slot locked locally, but email could not be confirmed. Check ${NOTIFICATION_EMAIL} activation or copy the quote summary.`, true);
+        }
       });
 
       document.getElementById('copyQuoteBtn').addEventListener('click', () => {
